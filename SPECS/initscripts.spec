@@ -18,8 +18,8 @@ Requires:         gawk                       \
 
 Name:             initscripts
 Summary:          Basic support for legacy System V init scripts
-Version:          10.00.1
-Release:          1%{?dist}.1
+Version:          10.00.4
+Release:          1%{?dist}
 
 License:          GPLv2
 
@@ -63,9 +63,8 @@ Obsoletes:        %{name}            < 9.82-2
 
 # Upstream patches -- official upstream patches released by upstream since the
 # ----------------    last rebase that are necessary for any reason:
-#Patch000:  example000.patch
-Patch000:   patch000-fix_escape_sequence_being_output_under_systemd_service_units.patch
-Patch001:   patch001-fix_missing_python3_during_build_phase.patch
+#Patch000: example000.patch
+
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -183,7 +182,7 @@ support. Additional configuration is required after installation.
 # ---------------
 
 %build
-%make_build PYTHON=%{__python3}
+%make_build
 
 # ---------------
 
@@ -347,8 +346,15 @@ fi
 # =============================================================================
 
 %changelog
-* Mon Aug 12 2019 Jan Macku <jamacku@redhat.com> - 10.00.1-1.1
+* Fri Aug 23 2019 Lukas Nykryn <lnykryn@redhat.com> - 10.00.4-1
+- ifup-eth: Fix bridge setting stp option
+
+* Wed Aug 07 2019 Jan Macku <jamacku@redhat.com> - 10.00.3-1
 - rc.d/functions: fix escape sequence being output under systemd service units
+- Replace not working awk command with sed
+
+* Thu Jun 06 2019 Jan Macku <jamacku@redhat.com> - 10.00.2-1
+- ifup-post: fix incorrect condition for RESOLV_MODS
 
 * Fri Aug 03 2018 David Kaspar [Dee'Kej] <dkaspar@redhat.com> - 10.00.1-1
 - consoletype/genhostid/usleep: allow disabling of deprecation warnings
