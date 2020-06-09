@@ -19,7 +19,7 @@ Requires:         gawk                       \
 Name:             initscripts
 Summary:          Basic support for legacy System V init scripts
 Version:          10.00.6
-Release:          1%{?dist}
+Release:          1%{?dist}.1
 
 License:          GPLv2
 
@@ -46,6 +46,7 @@ BuildRequires:    glib2-devel
 BuildRequires:    pkgconfig
 BuildRequires:    popt-devel
 BuildRequires:    setup
+BuildRequires:    python3-devel
 
 %{?systemd_requires}
 BuildRequires:    systemd
@@ -64,7 +65,7 @@ Obsoletes:        %{name}            < 9.82-2
 # Upstream patches -- official upstream patches released by upstream since the
 # ----------------    last rebase that are necessary for any reason:
 #Patch000: example000.patch
-
+Patch000: 000-wait-for-DAD.patch
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -344,6 +345,9 @@ fi
 # =============================================================================
 
 %changelog
+* Thu Apr 09 2020 Jan Macku <jamacku@redhat.com> - 10.00.6-1.el8_2.1
+- network-functions-ipv6: Wait for DAD in all scopes
+
 * Tue Dec 10 2019 Jan Macku <jamacku@redhat.com> - 10.00.6-1
 - Fix service network stop cmd
 - Fix missing python3 during build phase
