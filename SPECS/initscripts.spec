@@ -18,8 +18,8 @@ Requires:         gawk                       \
 
 Name:             initscripts
 Summary:          Basic support for legacy System V init scripts
-Version:          10.00.6
-Release:          1%{?dist}.2
+Version:          10.00.9
+Release:          1%{?dist}
 
 License:          GPLv2
 
@@ -65,8 +65,7 @@ Obsoletes:        %{name}            < 9.82-2
 # Upstream patches -- official upstream patches released by upstream since the
 # ----------------    last rebase that are necessary for any reason:
 #Patch000: example000.patch
-Patch000: 000-wait-for-DAD.patch
-Patch001: 001-Add-optional-dev-keyword.patch
+
 
 # Downstream patches -- these should be always included when doing rebase:
 # ------------------
@@ -96,6 +95,7 @@ Requires:         %{name}%{?_isa} = %{version}-%{release}
 
 %shared_requirements
 
+Requires:         bc
 Requires:         dbus
 Requires:         gawk
 Requires:         grep
@@ -346,11 +346,17 @@ fi
 # =============================================================================
 
 %changelog
-* Fri Jul 24 2020 Jan Macku <jamacku@redhat.com> - 10.00.6-1.el8_2.2
+* Fri Jul 24 2020 Jan Macku <jamacku@redhat.com> - 10.00.9-1
 - Add optional 'dev' keyword
 
-* Thu Apr 09 2020 Jan Macku <jamacku@redhat.com> - 10.00.6-1.el8_2.1
-- network-functions-ipv6: Wait for DAD in all scopes
+* Tue Jun 16 2020 Jan Macku <jamacku@redhat.com> - 10.00.8-1
+- rwtab: Add support for chrony
+- ifup-eth: Switch to bc utility, which supports floating point computations.
+- Replace grep -EL with subshell since -L changed behaviour
+
+* Wed Apr 15 2020 Jan Macku <jamacku@redhat.com> - 10.00.7-1
+- Wait for scope link addresses as well as for scope global addresses
+- Remove deprecated option -m of pidof
 
 * Tue Dec 10 2019 Jan Macku <jamacku@redhat.com> - 10.00.6-1
 - Fix service network stop cmd
