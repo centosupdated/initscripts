@@ -1,0 +1,29 @@
+From 280ad90593581b3fcbda9595a4c3d37f37a7c761 Mon Sep 17 00:00:00 2001
+From: Jan Macku <jamacku@redhat.com>
+Date: Tue, 13 Oct 2020 14:19:29 +0200
+Subject: [PATCH 1/2] Allow updating mlocate.db while in readonly root mode
+
+Fixes issue when updatedb does not have the ability to update the mlocate.db
+
+Resolves: #1880095
+
+(cherry picked from commit c59a7612bac9b9d0c2b55eb9a251bb43690220b0)
+---
+ rwtab | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/rwtab b/rwtab
+index 2254aaca..609085c1 100644
+--- a/rwtab
++++ b/rwtab
+@@ -4,6 +4,7 @@ dirs	/var/lib/xkb
+ dirs	/var/log
+ dirs	/var/lib/puppet
+ dirs	/var/lib/dbus
++dirs	/var/lib/mlocate
+ 
+ empty	/tmp
+ empty	/var/cache/foomatic
+-- 
+2.25.4
+
