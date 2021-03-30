@@ -18,7 +18,7 @@ Requires:         gawk                       \
 
 Name:             initscripts
 Summary:          Basic support for legacy System V init scripts
-Version:          10.00.8
+Version:          10.00.15
 Release:          1%{?dist}
 
 License:          GPLv2
@@ -346,6 +346,31 @@ fi
 # =============================================================================
 
 %changelog
+* Mon Feb 15 2021 Jan Macku <jamacku@redhat.com> - 10.00.15-1
+- doc: Document ARPING_WAIT and ARPING_UPDATE_WAIT
+- network scripts: Avoid infinite loop of arping
+
+* Thu Feb  4 2021 Jan Macku <jamacku@redhat.com> - 10.00.14-1
+- network: fix condition in set_link_up()
+
+* Fri Jan 22 2021 Jan Macku <jamacku@redhat.com> - 10.00.13-1
+- doc: Documents ifcfg option LINKSTATUS
+
+* Thu Dec 17 2020 Jan Macku <jamacku@redhat.com> - 10.00.12-1
+- network: fix set_link_up()
+
+* Tue Dec 15 2020 Jan Macku <jamacku@redhat.com> - 10.00.11-1
+- network: add option to keep the link down
+- makefile: Use rpmdev-bumpspec's legacy date option
+
+* Fri Nov 06 2020 Jan Macku <jamacku@redhat.com> - 10.00.10-1
+- Allow updating rfkill switch status while in readonly root mode
+- service: Prevent variables from globbing
+- Allow updating mlocate.db while in readonly root mode
+
+* Fri Jul 24 2020 Jan Macku <jamacku@redhat.com> - 10.00.9-1
+- Add optional 'dev' keyword
+
 * Tue Jun 16 2020 Jan Macku <jamacku@redhat.com> - 10.00.8-1
 - rwtab: Add support for chrony
 - ifup-eth: Switch to bc utility, which supports floating point computations.
