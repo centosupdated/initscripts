@@ -18,7 +18,7 @@ Requires:         gawk                       \
 
 Name:             initscripts
 Summary:          Basic support for legacy System V init scripts
-Version:          10.11
+Version:          10.11.1
 Release:          1%{?dist}
 
 License:          GPLv2
@@ -35,7 +35,7 @@ Requires:         setup
 Requires:         systemd
 Requires:         util-linux
 Requires:         chkconfig
-Recommends:       initscripts-service
+Requires:         initscripts-service
 
 Requires(pre):    shadow-utils
 Requires(post):   coreutils
@@ -53,7 +53,7 @@ BuildRequires:    make
 %{?systemd_requires}
 BuildRequires:    systemd
 
-Obsoletes:        %{name}            < 9.82-2
+Obsoletes:        %{name}            < 10.10-1
 
 # === PATCHES =================================================================
 
@@ -383,6 +383,11 @@ fi
 # =============================================================================
 
 %changelog
+* Wed Sep 01 2021 Jan Macku <jamacku@redhat.com> - 10.11.1-1
+- spec: Update relation between initscripts and initscripts-service
+- spec: Replace not working awk command with sed
+- use downstream version style
+
 * Fri Aug 27 2021 Jan Macku <jamacku@redhat.com> - 10.11-1
 - specfile: Update obsoletes to allow upgrades (#385)
 
