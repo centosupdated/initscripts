@@ -18,8 +18,8 @@ Requires:         gawk                       \
 
 Name:             initscripts
 Summary:          Basic support for legacy System V init scripts
-Version:          10.00.15
-Release:          1%{?dist}
+Version:          10.00.17
+Release:          1%{?dist}.2
 
 License:          GPLv2
 
@@ -346,6 +346,24 @@ fi
 # =============================================================================
 
 %changelog
+* Mon Aug 15 2022 Jan Macku <jamacku@redhat.com> - 10.00.17-1.2
+- Fix changelog
+
+* Mon Aug 15 2022 Jan Macku <jamacku@redhat.com> - 10.00.17-1.1
+- Rebuild
+
+* Mon Jan 24 2022 Jan Macku <jamacku@redhat.com> - 10.00.17-1
+- ifup-routes: Revert quotes
+- ifup-routes: Use `ip replace` only on type `route`
+- ci: introduce GA ci from master to rhel8-branch
+- ci: Setup packit for RHEL8 branch
+- ci: Get rid of old ci files (travis and zanata)
+
+* Fri Jan 14 2022 Jan Macku <jamacku@redhat.com> - 10.00.16-1
+- rename_device: also support dracut-style kernel cmdline configuration
+- ifup-routes: Log when using `ip $type replace`
+- ifup-routes: Use `ip route repace` to avoid race
+
 * Mon Feb 15 2021 Jan Macku <jamacku@redhat.com> - 10.00.15-1
 - doc: Document ARPING_WAIT and ARPING_UPDATE_WAIT
 - network scripts: Avoid infinite loop of arping
